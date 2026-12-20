@@ -515,7 +515,10 @@
       "kind": "shloka",
       "number": 34,
       "label": "",
-      "audio": null,
+      "audio": {
+        "src": "audio/ch12-34.m4a",
+        "type": "audio/mp4"
+      },
       "roman": "TATHAA SVADHAATU VAISHAMYA\nNIMITTAMAPI SARVADAA\nVIKÃARAJAATAM THREEN DOSHAAN\nTESHAAM KOPE TU KAARANAM",
       "devanagari": "तथा स्व-धातु-वैषम्य-निमित्तम् अपि सर्व-दा ।\nविकार-जातं त्रीन् दोषान् तेषां कोपे तु कारणम् ॥ ३४ ॥",
       "iast": "tathā sva-dhātu-vaiṣamya-nimittam api sarva-dā |\nvikāra-jātaṃ trīn doṣān teṣāṃ kope tu kāraṇam || ३४ ||",
@@ -527,7 +530,10 @@
       "kind": "shloka",
       "number": 35,
       "label": "",
-      "audio": null,
+      "audio": {
+        "src": "audio/ch12-35.m4a",
+        "type": "audio/mp4"
+      },
       "roman": "ARTHAIR ASAATMAIHI SAMYOGAHA\nKAALAHA KARMA CHA DUSHKRUTAM\nHEENAATIMITYAAYOGÉNA BHIDYATE\nTAT PUNAH STRIVIDHA",
       "devanagari": "अर्थैर् अ-सात्म्यैः संयोगः कालः कर्म च दुष्-कृतम् ।\nहीनाति-मिथ्या-योगेन भिद्यते तत् पुनस् त्रि-धा ॥ ३५ ॥",
       "iast": "arthair a-sātmyaiḥ saṃyogaḥ kālaḥ karma ca duṣ-kṛtam |\nhīnāti-mithyā-yogena bhidyate tat punas tri-dhā || ३५ ||",

@@ -123,28 +123,38 @@ body{background:var(--brand-cream)!important;color:var(--brand-ink)}
 .welcome-art{background-image:linear-gradient(0deg,#173b3015,#173b3000),url('images/ayurvani-hero.webp');}
 
 /* AyurSvara: locally hosted, open-license typefaces with Sanskrit/IAST coverage. */
-@font-face{font-family:'Work Sans';src:url('fonts/work-sans-regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:'Work Sans';src:url('fonts/work-sans-bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
-@font-face{font-family:'Cormorant Garamond';src:url('fonts/cormorant-garamond-bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
-@font-face{font-family:'Noto Serif Devanagari';src:url('fonts/noto-serif-devanagari.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
-:root{--brand-sans:'Work Sans',system-ui,sans-serif;--brand-display:'Cormorant Garamond',Georgia,serif;--brand-sanskrit:'Noto Serif Devanagari','Kohinoor Devanagari','Nirmala UI',serif}
+@font-face{font-family:'Nunito';src:url('fonts/nunito-regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:block}
+@font-face{font-family:'Nunito';src:url('fonts/nunito-bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:block}
+@font-face{font-family:'Merriweather';src:url('fonts/merriweather-bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:block}
+@font-face{font-family:'Noto Serif Devanagari';src:url('fonts/noto-serif-devanagari.woff2') format('woff2');font-style:normal;font-weight:400;font-display:block}
+:root{--brand-sans:'Nunito',Arial,sans-serif;--brand-display:'Merriweather',Georgia,serif;--brand-sanskrit:'Noto Serif Devanagari','Kohinoor Devanagari','Nirmala UI',serif}
 .brand-nav .brand-link{box-shadow:none!important;background:transparent!important;flex-shrink:0!important}
-.brand-word strong{font:700 30px/.95 var(--brand-display)!important;letter-spacing:-.025em!important}
+.brand-word strong{font:700 25px/1.15 var(--brand-display)!important;letter-spacing:-.035em!important}
 .brand-word small,.brand-mark span,.footer-name span,.collection-dev,.art-caption span:first-child,.aside-card span{font-family:var(--brand-sanskrit)!important;font-weight:400!important;letter-spacing:0!important}
 .brand-mark span{font-size:17px;line-height:1.2}
-.brand-nav .primary-links a,.brand-nav .library-links a{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;font-weight:500!important;font-size:18px!important;line-height:1.4!important;letter-spacing:-.012em!important;background:transparent!important;color:#304a3e!important;box-shadow:none!important;border:0!important;border-radius:4px!important;padding:10px 11px!important;position:relative;min-height:46px!important}
-.brand-nav .primary-links a.active,.brand-nav .library-links a.active{font-weight:600!important;background:transparent!important;color:#123e31!important;box-shadow:inset 0 -2px #39795a!important;border:0!important}
+.brand-nav .primary-links a,.brand-nav .library-links a{font-family:var(--brand-sans)!important;font-weight:700!important;font-size:18px!important;line-height:1.4!important;letter-spacing:0!important;background:transparent!important;color:#304a3e!important;box-shadow:none!important;border:0!important;border-radius:4px!important;padding:10px 11px!important;position:relative;min-height:46px!important}
+.brand-nav .primary-links a.active,.brand-nav .library-links a.active{font-weight:700!important;background:#eef3eb!important;color:#123e31!important;box-shadow:inset 0 -2px #39795a!important;border:0!important}
 .brand-nav .primary-links a:hover,.brand-nav .library-links a:hover{background:#f0f3ed!important;color:#123e31!important}
 .brand-nav .library-links a{font-size:17px!important;padding:10px 12px!important;min-height:44px!important}
-.brand-nav .site-search-box input{font:400 16px/1.4 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;color:#304a3e!important}
+.brand-nav .site-search-box input{font:400 16px/1.4 var(--brand-sans)!important;color:#304a3e!important}
 .brand-shell{max-width:1380px;grid-template-columns:auto minmax(0,1fr) minmax(165px,220px);gap:16px}
 .brand-nav .library-links{max-width:1380px;gap:12px}
 .editorial-page h1,.editorial-page h2,.editorial-page h3,.collection-header .compact-hero h1{font-family:var(--brand-display)!important;font-weight:700!important;letter-spacing:-.02em!important}
-.editorial-page .welcome-copy h1{font-size:clamp(3.7rem,6.7vw,6.15rem)!important;line-height:.9!important;margin:0 0 20px!important}
-.editorial-page .hero-tagline{font:700 clamp(1.5rem,2.6vw,2.25rem)/1.2 var(--brand-display)!important;color:var(--brand-ink)!important;max-width:490px;margin:0 0 18px!important;letter-spacing:-.015em}
+.editorial-page .welcome-copy h1{font-size:clamp(2.75rem,5vw,4.5rem)!important;line-height:1.12!important;margin:0 0 20px!important}
+.editorial-page .hero-tagline{font:700 clamp(1.35rem,2.15vw,1.8rem)/1.45 var(--brand-display)!important;color:var(--brand-ink)!important;max-width:490px;margin:0 0 18px!important;letter-spacing:-.015em}
 .editorial-page .hero-description{font-family:var(--brand-sans)!important;line-height:1.6}
 .collection-header .byline,.collection-header .subtitle,.collection-header .collection-kicker{font-family:var(--brand-sans)!important;font-weight:400!important}
 .footer-name{font-weight:700!important}
 @media(max-width:1160px){.brand-shell{grid-template-columns:auto minmax(0,1fr);gap:8px}.brand-nav .site-search-row{max-width:250px!important;justify-self:end}.brand-nav .primary-links{grid-column:1/-1;grid-row:2;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}.brand-nav .library-links{justify-content:flex-start;gap:10px}}
-@media(max-width:700px){.brand-word strong{font-size:25px!important}.brand-nav .primary-links a,.brand-nav .library-links a{font-size:16px!important;padding:9px 10px!important;min-height:44px!important}.brand-nav .library-links{gap:8px}.brand-nav .site-search-box input{font-size:14px!important}.editorial-page .welcome-copy h1{font-size:clamp(3rem,12vw,4.4rem)!important;margin:0 0 14px!important}.editorial-page .hero-tagline{font-size:1.65rem!important}}
+@media(max-width:700px){.brand-word strong{font-size:25px!important}.brand-nav .primary-links a,.brand-nav .library-links a{font-size:16px!important;padding:9px 10px!important;min-height:44px!important}.brand-nav .library-links{gap:8px}.brand-nav .site-search-box input{font-size:14px!important}.editorial-page .welcome-copy h1{font-size:clamp(2.3rem,10vw,3.4rem)!important;margin:0 0 14px!important}.editorial-page .hero-tagline{font-size:1.35rem!important}}
 @media(max-width:370px){.brand-word strong{font-size:21px!important}}
+
+/* Keep one static hero even if an older cached renderer is encountered. */
+.collection-header + main > .section > .section-title,.collection-header + main > .section > .chapter-subtitle{display:none!important}
+.editorial-page h1,.editorial-page h2,.editorial-page h3{line-height:1.28!important}
+.editorial-page p,.editorial-page .collection-card p{font-family:var(--brand-sans)!important;font-size:1.05rem;line-height:1.65}
+.editorial-page .collection-card p{font-size:.95rem!important}
+.editorial-page .hero-credit{font-size:.95rem}
+.collection-header .compact-hero h1{font-size:clamp(1.75rem,3.7vw,2.65rem)!important;line-height:1.3!important}
+@media(max-width:700px){.brand-word strong{font-size:21px!important}.editorial-page .collection-card p{font-size:.92rem!important}}
+@media(max-width:370px){.brand-word strong{font-size:18px!important}}

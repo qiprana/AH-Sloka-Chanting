@@ -97,7 +97,7 @@ function audioWrap(audio,label,kind){
 
 function renderOpening(root,data){
   root.innerHTML='';
-  root.appendChild(el('h2','section-title',data.title||'Invocations & Foundational Shlokas'));
+  // The page already has a static hero; do not render a second title.
   const items=data.items||[];
   const inv=items.find(x=>x.kind==='invocation');
   if(inv){
@@ -123,7 +123,7 @@ function renderOpening(root,data){
 
 function renderHerbs(root,data){
   root.innerHTML='';
-  root.appendChild(el('h2','section-title',data.title||'Herbs'));
+  // The static hero is the sole collection title.
   const lookup=el('div','lookup');
   lookup.appendChild(el('h3','','Quick Herb Lookup'));
   const links=el('div','lookup-links');
@@ -153,8 +153,7 @@ function renderHerbs(root,data){
 
 function renderChapter(root,data){
   root.innerHTML='';
-  root.appendChild(el('h2','section-title',data.title));
-  if(data.subtitle) root.appendChild(el('div','chapter-subtitle',data.subtitle));
+  // Chapter title and subtitle are rendered in the static page header.
   if(data.note) root.appendChild(el('div','devanagari-source-note',data.note));
 
   if((data.chapterAudio||[]).length){

@@ -242,7 +242,7 @@ body{background:var(--brand-cream)!important}
 @media(max-width:370px){.brand-word strong{font-size:19px!important}}
 @media print{body{background:white!important}}
 
-/* Sloka Parampara: a longer wordmark, without squeezing the Sanskrit or search. */
+/* AyurNaada: wordmark sizing and header spacing. */
 .brand-word strong{font-size:clamp(22px,1.95vw,27px)!important;white-space:nowrap}
 .brand-word small{font-size:12px!important}
 .brand-mark span{font-size:15px!important}
@@ -251,4 +251,3 @@ body{background:var(--brand-cream)!important}
 .editorial-page .welcome-copy .action{padding-inline:12px;font-size:.9rem!important}
 @media(max-width:1160px){.brand-word strong{font-size:25px!important}}
 @media(max-width:700px){.brand-word strong{font-size:21px!important}.editorial-page .welcome-copy h1{font-size:clamp(2.25rem,8.5vw,3.2rem)!important}}
-@media(max-width:420px){.brand-shell{grid-template-columns:minmax(0,1fr)!important}.brand-nav .brand-link{grid-row:1;grid-column:1}.brand-nav .site-search-row{grid-row:2;grid-column:1;max-width:none!important;justify-self:stretch}.brand-nav .primary-links{grid-row:3;grid-column:1}.brand-word strong{font-size:23px!important}}

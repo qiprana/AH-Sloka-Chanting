@@ -240,10 +240,10 @@ function buildIndex(){
       const text=main?main.textContent:'';
       records.push({
         section:'Reading Guide',
-        title:'How to Read the Romanized Sanskrit',
+        title:'How to Read & Chant',
         href:'guide.html',
         fields:[
-          field('Title','How to Read the Romanized Sanskrit'),
+          field('Title','How to Read & Chant'),
           field('Guide',text)
         ].filter(Boolean)
       });

@@ -122,12 +122,9 @@ body{background:var(--brand-cream)!important;color:var(--brand-ink)}
 
 .welcome-art{background-image:linear-gradient(0deg,#173b3015,#173b3000),url('images/ayurvani-hero.webp');}
 
-/* AyurSvara: locally hosted, open-license typefaces with Sanskrit/IAST coverage. */
-@font-face{font-family:'Nunito';src:url('fonts/nunito-regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:block}
-@font-face{font-family:'Nunito';src:url('fonts/nunito-bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:block}
-@font-face{font-family:'Merriweather';src:url('fonts/merriweather-bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:block}
+/* Local Sanskrit font; editorial Latin type uses native fonts for stable rendering. */
 @font-face{font-family:'Noto Serif Devanagari';src:url('fonts/noto-serif-devanagari.woff2') format('woff2');font-style:normal;font-weight:400;font-display:block}
-:root{--brand-sans:'Nunito',Arial,sans-serif;--brand-display:'Merriweather',Georgia,serif;--brand-sanskrit:'Noto Serif Devanagari','Kohinoor Devanagari','Nirmala UI',serif}
+:root{--brand-sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;--brand-display:Georgia,'Times New Roman',serif;--brand-sanskrit:'Noto Serif Devanagari','Kohinoor Devanagari','Nirmala UI',serif}
 .brand-nav .brand-link{box-shadow:none!important;background:transparent!important;flex-shrink:0!important}
 .brand-word strong{font:700 25px/1.15 var(--brand-display)!important;letter-spacing:-.035em!important}
 .brand-word small,.brand-mark span,.footer-name span,.collection-dev,.art-caption span:first-child,.aside-card span{font-family:var(--brand-sanskrit)!important;font-weight:400!important;letter-spacing:0!important}
@@ -158,3 +155,89 @@ body{background:var(--brand-cream)!important;color:var(--brand-ink)}
 .collection-header .compact-hero h1{font-size:clamp(1.75rem,3.7vw,2.65rem)!important;line-height:1.3!important}
 @media(max-width:700px){.brand-word strong{font-size:21px!important}.editorial-page .collection-card p{font-size:.92rem!important}}
 @media(max-width:370px){.brand-word strong{font-size:18px!important}}
+
+/* Warm editorial theme — inspired by the AatmikJoy reading experience.
+   Intentionally scoped to brand and editorial surfaces; verse layouts and playback remain unchanged. */
+:root{
+  --brand-ink:#344536;--brand-green:#3f6249;--brand-muted:#514c45;
+  --brand-cream:#f8f1e7;--brand-paper:#fffdf8;--brand-line:#e1d4c4;--brand-gold:#9b6245;
+}
+body{background:var(--brand-cream)!important}
+.brand-nav.site-nav{background:#fffaf2!important;border-bottom:1px solid var(--brand-line)!important;box-shadow:none}
+.brand-shell{padding-block:12px;gap:24px}
+.brand-mark{background:#f1e8d8;color:#405d44;box-shadow:inset 0 0 0 1px #a8b59a; border:1px solid #d9c8ae}
+.brand-word strong{font:400 28px/1.15 var(--brand-display)!important;letter-spacing:-.035em!important}
+.brand-word small{color:#875d40}
+.brand-nav .primary-links,.brand-nav .library-links{gap:clamp(5px,1.25vw,20px)}
+.brand-nav .primary-links a,.brand-nav .library-links a{
+  font:400 19px/1.4 var(--brand-display)!important;
+  color:#3e4b3e!important;background:transparent!important;
+  border-radius:0!important;border-bottom:2px solid transparent!important;
+  padding:9px 6px!important;box-shadow:none!important;min-height:44px!important;
+}
+.brand-nav .library-links{border-top:1px solid #eadfd1;padding-block:6px}
+.brand-nav .library-links a{font-size:18px!important}
+.brand-nav .primary-links a.active,.brand-nav .library-links a.active{
+  font-weight:400!important;color:#284a32!important;background:transparent!important;
+  border:0!important;border-bottom:2px solid #57775a!important;box-shadow:none!important;
+}
+.brand-nav .primary-links a:hover,.brand-nav .library-links a:hover{
+  color:#284a32!important;background:transparent!important;border-bottom-color:#b49b7d!important;
+}
+.brand-nav .site-search-box{background:#fffcf7!important;border-color:#e0d4c4!important;border-radius:6px!important}
+.brand-nav .site-search-box input{font:400 15px/1.4 var(--brand-sans)!important;color:#3e4b3e!important}
+.editorial-page h1,.editorial-page h2,.editorial-page h3,.collection-header .compact-hero h1{
+  font:400 clamp(1.6rem,3vw,2.55rem)/1.2 var(--brand-display)!important;
+  letter-spacing:-.035em!important;color:var(--brand-ink)!important;
+}
+.editorial-page .welcome-copy h1{font-size:clamp(2.8rem,5vw,4.7rem)!important;line-height:1.1!important}
+.editorial-page .hero-tagline{font:400 clamp(1.4rem,2.5vw,2rem)/1.35 var(--brand-display)!important;letter-spacing:-.025em}
+.editorial-page .welcome-hero{background:#f1e6d8;border:1px solid #e0d0bc;border-radius:12px;min-height:450px}
+.welcome-copy{padding:clamp(28px,4.5vw,60px)}
+.welcome-art{background-image:linear-gradient(0deg,#35291c35,transparent 65%),url('images/ayurvani-hero.webp')}
+.art-caption{background:#fff7e9f2;color:#3d4f38;box-shadow:none;backdrop-filter:none;border:1px solid #ffffff70;border-radius:6px}
+.art-caption span:last-child{color:#5d5346}
+.editorial-page p,.editorial-page .hero-description{font-family:var(--brand-sans)!important;color:var(--brand-muted);line-height:1.75}
+.editorial-page .hero-credit{color:#665745}
+.hero-credit strong,.about-credit{color:#3e5b42!important}
+.editorial-page .action{font:500 .96rem/1.35 var(--brand-sans)!important;border-radius:5px;border-color:#3f6249}
+.editorial-page .action.primary{background:#3f6249!important}
+.editorial-page .action.secondary{color:#3f6249!important}
+.editorial-page .eyebrow-new{color:#8e593f!important;letter-spacing:.09em;font-weight:500!important}
+.editorial-page .collection-card{background:#fffaf2;border-radius:8px;border-color:#e1d4c4;box-shadow:none}
+.collection-card:nth-child(1){border-top:3px solid #b58b59}
+.collection-card:nth-child(2){border-top:3px solid #829b73}
+.collection-card:nth-child(3){border-top:3px solid #789487}
+.collection-card:nth-child(4){border-top:3px solid #bd8876}
+.editorial-page .collection-card h3{font-size:1.42rem!important;line-height:1.3!important}
+.collection-dev{color:#536f52}
+.collection-tag{font-weight:500;color:#785a44;min-height:2.5em}
+.collection-action,.inline-link{color:#3f6249!important;font-weight:500!important}
+.purpose-band{background:#e7ebdc;border-color:#d1dac8;border-radius:10px}
+.practice-steps{border-color:#c6d1bc}
+.practice-steps strong{color:#3b583f}
+.teacher-monogram{background:#e1e8d6;color:#3f6249}
+.inner-intro{background:#f1e6d8;border-color:#e1d1bd;border-radius:10px}
+.inner-intro h1{font-size:clamp(2.3rem,4.4vw,3.7rem)!important}
+.editorial-page .essay-content h2{font-size:2rem!important}
+.editorial-page .benefit-list h3,.editorial-page .contribution-grid h3,.editorial-page .guide-cta h2{font-size:1.5rem!important}
+.guide-cta{background:#f0e3d5;border-color:#deccb7}
+.aside-card,.brand-footer{background:#3d5840!important}
+.footer-name{font-weight:400!important}
+.collection-header{background:#f1e6d8!important;border-color:#e1d4c4!important}
+.collection-header .compact-hero h1{font:400 clamp(1.85rem,3.7vw,2.85rem)/1.25 var(--brand-display)!important}
+.collection-header .collection-kicker{color:#875d40!important}
+.collection-header .byline,.collection-header .subtitle{color:#5c574c!important}
+.collection-header .compact-hero{padding:22px 16px!important}
+@media(max-width:1160px){.brand-shell{gap:8px}.brand-nav .primary-links{gap:10px}.brand-nav .library-links{gap:8px}}
+@media(max-width:700px){
+  .brand-word strong{font-size:22px!important}
+  .brand-nav .primary-links a,.brand-nav .library-links a{font-size:17px!important;padding:9px 7px!important}
+  .brand-nav .site-search-box input{font-size:14px!important}
+  .editorial-page .welcome-hero{min-height:0}
+  .editorial-page .welcome-copy h1{font-size:clamp(2.5rem,10vw,3.4rem)!important}
+  .editorial-page .hero-tagline{font-size:1.45rem!important}
+  .editorial-page .collection-card h3{font-size:1.18rem!important}
+}
+@media(max-width:370px){.brand-word strong{font-size:19px!important}}
+@media print{body{background:white!important}}

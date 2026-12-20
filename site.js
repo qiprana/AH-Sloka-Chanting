@@ -36,27 +36,19 @@ function formatDevanagariLines(value){
   return s.replace(/\n{2,}/g,'\n').trim();
 }
 
-function scriptPair(item,{wrapRoman=false,verified=false}={}){
+function scriptPair(item,{verified=false}={}){
   const pair=el('div','script-pair');
-  const rwrap=wrapRoman?el('div','roman-wrap'):null;
-  const rt=rwrap||pair;
-  if(rwrap) rwrap.appendChild(el('div','roman-reading-label','Simplified English / Phonetic'));
-  rt.appendChild(el('pre',wrapRoman?'':'roman-text',item.roman||''));
-  source(rt,item.sourceRoman);
-  if(rwrap) pair.appendChild(rwrap);
+  const iw=el('div','iast-transliteration');
+  iw.appendChild(el('div','iast-label','IAST'));
+  iw.appendChild(el('div','iast-text',String(item.iast||'').toUpperCase()));
+  source(iw,item.sourceRoman);
+  pair.appendChild(iw);
 
   const dev=el('div',(verified?'chapter-source-verified ':'')+'devanagari-wrap');
   dev.appendChild(el('div','devanagari-label','Devanagari'));
   dev.appendChild(el('pre','devanagari-text',formatDevanagariLines(item.devanagari||'')));
   source(dev,item.sourceDevanagari);
   pair.appendChild(dev);
-
-  if(item.iast){
-    const iw=el('div','iast-transliteration');
-    iw.appendChild(el('div','iast-label','IAST'));
-    iw.appendChild(el('div','iast-text',String(item.iast).toUpperCase()));
-    pair.appendChild(iw);
-  }
   return pair;
 }
 
@@ -106,7 +98,7 @@ function renderOpening(root,data){
     const aw=audioWrap(inv.audio,inv.audioLabel||'Dhanvantari Invocation','attached-audio');
     if(aw) card.appendChild(aw);
     if(inv.title) card.appendChild(el('div','shloka-title',inv.title));
-    card.appendChild(scriptPair(inv,{wrapRoman:true}));
+    card.appendChild(scriptPair(inv));
     meaning(card,inv);
     root.appendChild(card);
   }
@@ -115,7 +107,7 @@ function renderOpening(root,data){
   general.forEach(item=>{
     const card=el('div','intro-card general-shloka searchable');
     card.id=item.id||'';
-    card.appendChild(scriptPair(item,{wrapRoman:true}));
+    card.appendChild(scriptPair(item));
     meaning(card,item);
     root.appendChild(card);
   });
@@ -144,7 +136,7 @@ function renderHerbs(root,data){
     const aw=audioWrap(item.audio,item.audioLabel||'Chanting','attached-audio');
     if(aw) head.appendChild(aw);
     card.appendChild(head);
-    card.appendChild(scriptPair(item,{wrapRoman:true}));
+    card.appendChild(scriptPair(item));
     meaning(card,item);
     grid.appendChild(card);
   });
@@ -482,7 +474,7 @@ let siteSearchIndexPromise=null;
 
 function searchText(item){
   return [
-    item.title,item.label,item.roman,item.devanagari,item.iast,item.meaning,
+    item.title,item.label,item.devanagari,String(item.iast||'').toUpperCase(),item.meaning,
     item.sourceRoman,item.sourceDevanagari
   ].filter(Boolean).join(' ');
 }

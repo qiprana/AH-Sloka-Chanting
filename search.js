@@ -29,9 +29,8 @@ function field(label,text){
 function fieldsFor(item,title){
   return [
     field('Title',title),
-    field('Simplified',item.roman),
     field('Devanagari',item.devanagari),
-    field('IAST',item.iast),
+    field('IAST',String(item.iast||'').toUpperCase()),
     field('Meaning',item.meaning),
     field('Source',[item.sourceRoman,item.sourceDevanagari].filter(Boolean).join(' '))
   ].filter(Boolean);

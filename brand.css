@@ -297,8 +297,28 @@ body:is([data-page="chapter11"],[data-page="chapter12"]) .script-pair .devanagar
 }
 @media(max-width:700px){
  body:is([data-page="chapter11"],[data-page="chapter12"]) .script-pair{grid-template-columns:minmax(0,1fr)!important;row-gap:8px!important}
- body:is([data-page="chapter11"],[data-page="chapter12"]) .script-pair>.roman-wrap{grid-column:1!important;grid-row:1!important}
- body:is([data-page="chapter11"],[data-page="chapter12"]) .script-pair>.devanagari-wrap{grid-column:1!important;grid-row:2!important}
- body:is([data-page="chapter11"],[data-page="chapter12"]) .script-pair>.iast-transliteration{grid-column:1!important;grid-row:3!important}
  body:is([data-page="chapter11"],[data-page="chapter12"]) .script-pair .devanagari-text{font-size:1.3rem!important;line-height:1.65!important;overflow-wrap:break-word!important}
+}
+
+/* Two reading formats only: IAST and Devanagari. */
+.script-pair>.iast-transliteration{
+ grid-column:1!important;grid-row:1!important;min-width:0!important;width:auto!important;
+ justify-self:stretch!important;margin:0!important;padding:10px 12px!important;
+ text-align:left!important;border:0!important;background:transparent!important;
+}
+.script-pair>.iast-transliteration .iast-label,.script-pair .devanagari-label{
+ font:700 .75rem/1.3 var(--brand-sans)!important;letter-spacing:.08em!important;
+ text-align:left!important;color:var(--muted)!important;margin:0 0 6px!important;
+}
+.script-pair>.iast-transliteration .iast-text{
+ font-family:var(--brand-display)!important;font-weight:400!important;
+ font-size:clamp(1.15rem,1.65vw,1.35rem)!important;line-height:1.65!important;
+ text-align:left!important;white-space:pre-wrap!important;overflow-wrap:break-word!important;
+}
+.script-pair>.devanagari-wrap{grid-column:2!important;grid-row:1!important}
+@media(max-width:700px){
+ .script-pair{grid-template-columns:minmax(0,1fr)!important;row-gap:8px!important}
+ .script-pair>.iast-transliteration{grid-column:1!important;grid-row:1!important;padding:8px!important}
+ .script-pair>.devanagari-wrap{grid-column:1!important;grid-row:2!important}
+ .script-pair>.iast-transliteration .iast-text{font-size:1.15rem!important}
 }

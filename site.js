@@ -60,10 +60,10 @@ function scriptPair(item,{wrapRoman=false,verified=false}={}){
   return pair;
 }
 
-function meaning(parent,item){
+function meaning(parent,item,{general=false}={}){
   if(!item.meaning) return;
   const box=el('div','simple-meaning');
-  box.appendChild(el('div','simple-meaning-label','Simple Meaning'));
+  box.appendChild(el('div','simple-meaning-label',item.meaningReview?'General meaning · provisional':general?'General meaning':'Simple Meaning'));
   box.appendChild(el('div','simple-meaning-body',item.meaning));
   parent.appendChild(box);
 }
@@ -155,6 +155,14 @@ function renderChapter(root,data){
   root.innerHTML='';
   // Chapter title and subtitle are rendered in the static page header.
   if(data.note) root.appendChild(el('div','devanagari-source-note',data.note));
+  if(data.meaningReference){
+    const note=el('p','meaning-reference',data.meaningReference.status+' ');
+    const link=el('a','',data.meaningReference.title);
+    link.href=data.meaningReference.url;
+    link.target='_blank';link.rel='noopener noreferrer';
+    note.appendChild(link);
+    root.appendChild(note);
+  }
 
   if((data.chapterAudio||[]).length){
     const suite=el('div','chapter-audio-suite');
@@ -179,6 +187,23 @@ function renderChapter(root,data){
     links.appendChild(a);
   });
   index.appendChild(links);
+  if(verses.some(v=>v.meaning)){
+    index.classList.add('with-meaning-toggle');
+    const label=el('label','meaning-toggle');
+    const checkbox=el('input','meaning-toggle-input');
+    checkbox.type='checkbox';
+    checkbox.checked=true;
+    try{if(!new URLSearchParams(location.search).has('q'))checkbox.checked=localStorage.getItem('ayurnada.showMeanings')!=='false';}catch(e){}
+    label.append(checkbox,el('span','','Show meanings'));
+    index.appendChild(label);
+    // Set visibility on the detached index/grid parent before first paint.
+    root.classList.toggle('meanings-hidden',!checkbox.checked);
+    checkbox.addEventListener('change',()=>{
+      const section=document.getElementById(verses[0]?.id)?.closest('.section');
+      if(section)section.classList.toggle('meanings-hidden',!checkbox.checked);
+      try{localStorage.setItem('ayurnada.showMeanings',String(checkbox.checked));}catch(e){}
+    });
+  }
   root.appendChild(index);
 
   const grid=el('div','verse-grid');
@@ -186,13 +211,13 @@ function renderChapter(root,data){
     const card=el('div','verse searchable');
     card.id=v.id||'';
     const head=el('div','verse-head');
-    const label='Shloka '+v.number+(v.kind==='introduction'?' · Introduction':'');
+    const label=Number.isInteger(v.number)?'Shloka '+v.number+(v.kind==='introduction'?' · Introduction':''):(v.label||'Additional passage');
     head.appendChild(el('span','verse-number',label));
     const aw=audioWrap(v.audio,'','verse-audio');
     if(aw) head.appendChild(aw);
     card.appendChild(head);
     card.appendChild(scriptPair(v,{verified:true}));
-    meaning(card,v);
+    meaning(card,v,{general:true});
     grid.appendChild(card);
   });
   root.appendChild(grid);
@@ -220,6 +245,7 @@ async function renderPage(){
   // Build off screen so there is one commit of the finished collection.
   const scratch=document.createElement('div');
   render(scratch,data);
+  root.classList.toggle('meanings-hidden',scratch.classList.contains('meanings-hidden'));
   root.replaceChildren(...scratch.childNodes);
   root.setAttribute('aria-busy','false');
 }

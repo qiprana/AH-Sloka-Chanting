@@ -16,3 +16,14 @@ Files:
 6. GitHub will give you a URL such as `https://YOURNAME.github.io/REPOSITORY/`.
 
 Important: GitHub Pages is public web hosting. Anyone who knows or discovers the URL can open the page. It is not password-protected.
+
+## Development preview (Cloudflare Pages)
+
+- Preview URL: https://ah-sloka-chanting-preview.pages.dev/
+- Git repository: `qiprana/AH-Sloka-Chanting`
+- Production branch for this separate preview project: `preview`
+- Build command: `exit 0`
+- Build output directory: `.` (repository root)
+- Automatic deployments: enabled
+
+The preview branch is for testing and development. The `main` branch remains the GitHub Pages production source; preview changes should be reviewed before merging into main.

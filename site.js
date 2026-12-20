@@ -86,7 +86,7 @@ function audioWrap(audio,label,kind){
   wrap.appendChild(progress);
 
   const a=document.createElement('audio');
-  a.preload='metadata';
+  a.preload=kind==='chapter-audio-item'?'metadata':'none';
   const src=document.createElement('source');
   src.src=audio.src;
   if(audio.type) src.type=audio.type;
@@ -199,17 +199,29 @@ function renderChapter(root,data){
 }
 
 async function loadJson(path){
-  const r=await fetch(path,{cache:'no-store'});
+  const r=await fetch(path,{cache:'default'});
   if(!r.ok) throw new Error(path+' '+r.status);
   return r.json();
 }
 
 async function renderPage(){
   const page=document.body.dataset.page;
-  if(page==='opening') return renderOpening($('#opening'),await loadJson('data/opening.json'));
-  if(page==='herbs') return renderHerbs($('#herbs'),await loadJson('data/herbs.json'));
-  if(page==='chapter11') return renderChapter($('#doshaadi'),await loadJson('data/chapter-11.json'));
-  if(page==='chapter12') return renderChapter($('#doshabhediyam'),await loadJson('data/chapter-12.json'));
+  const config={
+    opening:['#opening','data/opening.json',renderOpening],
+    herbs:['#herbs','data/herbs.json',renderHerbs],
+    chapter11:['#doshaadi','data/chapter-11.json',renderChapter],
+    chapter12:['#doshabhediyam','data/chapter-12.json',renderChapter]
+  }[page];
+  if(!config)return;
+  const [selector,path,render]=config;
+  const root=$(selector);
+  if(!root)return;
+  const data=await loadJson(path);
+  // Build off screen so there is one commit of the finished collection.
+  const scratch=document.createElement('div');
+  render(scratch,data);
+  root.replaceChildren(...scratch.childNodes);
+  root.setAttribute('aria-busy','false');
 }
 
 function fmt(sec){
@@ -219,7 +231,19 @@ function fmt(sec){
 }
 
 function initAudio(){
-  const audios=$$('audio');
+  const audios=$('audio');
+  // Only request metadata for audio close to the viewport. Browser play() still fetches on demand.
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(!entry.isIntersecting)return;
+      const audio=$('audio',entry.target);
+      if(audio&&audio.preload==='none')audio.preload='metadata';
+      observer.unobserve(entry.target);
+    }),{rootMargin:'200px 0px'});
+    audios.filter(a=>a.preload==='none').forEach(a=>{const wrap=a.closest('.verse-audio,.attached-audio');if(wrap)observer.observe(wrap);});
+  }else{
+    audios.forEach(a=>{if(a.preload==='none')a.preload='metadata';});
+  }
   const sync=(a)=>{
     const wrap=a.closest('.verse-audio,.attached-audio,.chapter-audio-item');
     if(!wrap)return;
@@ -277,7 +301,7 @@ function initAnchors(){
     scrollToId(id,true);
   }));
   if(location.hash){
-    requestAnimationFrame(()=>scrollToId(decodeURIComponent(location.hash.slice(1)),false));
+    try{scrollToId(decodeURIComponent(location.hash.slice(1)),false);}catch(e){}
   }
 }
 
@@ -629,6 +653,7 @@ function initSearch(){
 
 
 async function init(){
+  setHeights();
   try{
     await renderPage();
   }catch(err){
@@ -637,7 +662,8 @@ async function init(){
     if(main){
       const m=el('div','no-results','The collection data could not be loaded. Please refresh.');
       m.style.display='block';
-      main.prepend(m);
+      const pending=main.querySelector('[aria-busy="true"]');
+      if(pending){pending.replaceChildren(m);pending.setAttribute('aria-busy','false');}else main.prepend(m);
     }
     return;
   }
@@ -652,6 +678,10 @@ async function init(){
     try{fn();}catch(err){console.warn(name+' enhancement failed:',err);}
   });
   window.addEventListener('resize',()=>{try{setHeights();}catch(e){}},{passive:true});
+  if('ResizeObserver' in window){
+    const resize=new ResizeObserver(()=>setHeights());
+    ['.site-nav','.chapter-audio-suite','.shloka-index'].forEach(selector=>{const node=$(selector);if(node)resize.observe(node);});
+  }
   document.documentElement.dataset.collectionReady='true';
   document.dispatchEvent(new CustomEvent('collection:ready'));
 }

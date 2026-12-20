@@ -54,7 +54,7 @@ function scriptPair(item,{wrapRoman=false,verified=false}={}){
   if(item.iast){
     const iw=el('div','iast-transliteration');
     iw.appendChild(el('div','iast-label','IAST'));
-    iw.appendChild(el('div','iast-text',item.iast));
+    iw.appendChild(el('div','iast-text',String(item.iast).toUpperCase()));
     pair.appendChild(iw);
   }
   return pair;

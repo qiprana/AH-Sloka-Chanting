@@ -288,3 +288,17 @@ body[data-page="chapter11"] #main-content,body[data-page="chapter12"] #main-cont
  .shloka-index.with-meaning-toggle .meaning-toggle{grid-row:1;grid-column:2}
  .verse>.simple-meaning{padding:11px 12px!important}
 }
+
+/* Chapter 11 + 12: comfortable Devanagari, preserving the original palette. */
+body:is([data-page="chapter11"],[data-page="chapter12"]) .script-pair .devanagari-text{
+ font-family:var(--brand-sanskrit)!important;font-weight:400!important;
+ font-size:clamp(1.30rem,1.85vw,1.55rem)!important;line-height:1.65!important;
+ white-space:pre-wrap!important;overflow-wrap:normal!important;word-break:normal!important;
+}
+@media(max-width:700px){
+ body:is([data-page="chapter11"],[data-page="chapter12"]) .script-pair{grid-template-columns:minmax(0,1fr)!important;row-gap:8px!important}
+ body:is([data-page="chapter11"],[data-page="chapter12"]) .script-pair>.roman-wrap{grid-column:1!important;grid-row:1!important}
+ body:is([data-page="chapter11"],[data-page="chapter12"]) .script-pair>.devanagari-wrap{grid-column:1!important;grid-row:2!important}
+ body:is([data-page="chapter11"],[data-page="chapter12"]) .script-pair>.iast-transliteration{grid-column:1!important;grid-row:3!important}
+ body:is([data-page="chapter11"],[data-page="chapter12"]) .script-pair .devanagari-text{font-size:1.3rem!important;line-height:1.65!important;overflow-wrap:break-word!important}
+}

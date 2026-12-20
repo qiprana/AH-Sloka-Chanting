@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AyurNāda — a living leaf surrounded by sound waves">
+  <circle cx="32" cy="32" r="30" fill="#284c3c"/>
+  <circle cx="32" cy="32" r="27.5" fill="none" stroke="#d5b878" stroke-width="0.8" opacity=".7"/>
+  <path d="M32 42C20 35 23 22 38 13C45 29 40 38 32 42Z" fill="#e5c17d"/>
+  <path d="M32 47c-1-10 1-19 6-27" fill="none" stroke="#284c3c" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M32 41v9" fill="none" stroke="#e5c17d" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M19 23c-5 5-5 13 0 18M12.5 17.5c-8 8-8 21 0 29M45 23c5 5 5 13 0 18M51.5 17.5c8 8 8 21 0 29" fill="none" stroke="#fbf0d6" stroke-width="2.1" stroke-linecap="round"/>
+</svg>

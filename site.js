@@ -231,7 +231,7 @@ function fmt(sec){
 }
 
 function initAudio(){
-  const audios=$('audio');
+  const audios=Array.from(document.querySelectorAll('audio'));
   // Only request metadata for audio close to the viewport. Browser play() still fetches on demand.
   if('IntersectionObserver' in window){
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
@@ -240,7 +240,7 @@ function initAudio(){
       if(audio&&audio.preload==='none')audio.preload='metadata';
       observer.unobserve(entry.target);
     }),{rootMargin:'200px 0px'});
-    audios.filter(a=>a.preload==='none').forEach(a=>{const wrap=a.closest('.verse-audio,.attached-audio');if(wrap)observer.observe(wrap);});
+    audios.forEach(a=>{if(a.preload!=='none')return;const wrap=a.closest('.verse-audio,.attached-audio');if(wrap)observer.observe(wrap);});
   }else{
     audios.forEach(a=>{if(a.preload==='none')a.preload='metadata';});
   }

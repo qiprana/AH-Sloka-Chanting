@@ -146,16 +146,6 @@ function renderHerbs(root,data){
 function renderChapter(root,data){
   root.innerHTML='';
   // Chapter title and subtitle are rendered in the static page header.
-  if(data.note) root.appendChild(el('div','devanagari-source-note',data.note));
-  if(data.meaningReference){
-    const note=el('p','meaning-reference',data.meaningReference.status+' ');
-    const link=el('a','',data.meaningReference.title);
-    link.href=data.meaningReference.url;
-    link.target='_blank';link.rel='noopener noreferrer';
-    note.appendChild(link);
-    root.appendChild(note);
-  }
-
   if((data.chapterAudio||[]).length){
     const suite=el('div','chapter-audio-suite');
     suite.appendChild(el('h3','','Chapter 11 Chanting'));
@@ -224,8 +214,8 @@ async function loadJson(path){
 async function renderPage(){
   const page=document.body.dataset.page;
   const config={
-    opening:['#opening','data/opening.json',renderOpening],
-    herbs:['#herbs','data/herbs.json',renderHerbs],
+    opening:['#opening','data/opening.json?v=ayurnada-meanings-2',renderOpening],
+    herbs:['#herbs','data/herbs.json?v=ayurnada-meanings-2',renderHerbs],
     chapter11:['#doshaadi','data/chapter-11.json',renderChapter],
     chapter12:['#doshabhediyam','data/chapter-12.json',renderChapter]
   }[page];
@@ -483,8 +473,8 @@ function buildSiteSearchIndex(){
   if(siteSearchIndexPromise) return siteSearchIndexPromise;
 
   siteSearchIndexPromise=Promise.all([
-    loadJson('data/opening.json'),
-    loadJson('data/herbs.json'),
+    loadJson('data/opening.json?v=ayurnada-meanings-2'),
+    loadJson('data/herbs.json?v=ayurnada-meanings-2'),
     loadJson('data/chapter-11.json'),
     loadJson('data/chapter-12.json'),
     fetch('guide.html',{cache:'no-store'}).then(r=>r.ok?r.text():'')

@@ -322,3 +322,28 @@ body:is([data-page="chapter11"],[data-page="chapter12"]) .script-pair .devanagar
  .script-pair>.devanagari-wrap{grid-column:1!important;grid-row:2!important}
  .script-pair>.iast-transliteration .iast-text{font-size:1.15rem!important}
 }
+
+/* Consistent reading sizes and accessible meaning cards for foundation and herb collections. */
+body:is([data-page="opening"],[data-page="herbs"]) .script-pair .devanagari-text{
+ font-family:var(--brand-sanskrit)!important;font-weight:400!important;
+ font-size:clamp(1.30rem,1.85vw,1.55rem)!important;line-height:1.65!important;
+ white-space:pre-wrap!important;overflow-wrap:break-word!important;word-break:normal!important;
+}
+body:is([data-page="opening"],[data-page="herbs"]) .script-pair>.iast-transliteration .iast-text{
+ font-size:clamp(1.18rem,1.75vw,1.4rem)!important;font-weight:400!important;line-height:1.65!important;
+}
+:is(.intro-card,.herb-card)>.simple-meaning{
+ display:block!important;background:#f2f4e9!important;border-top:1px solid #d9dfd0!important;
+ border-radius:0 0 8px 8px;padding:13px 16px 15px!important;margin:12px 0 0!important;
+}
+:is(.intro-card,.herb-card)>.simple-meaning .simple-meaning-label{
+ font:600 .77rem/1.4 var(--brand-sans)!important;color:#456049!important;letter-spacing:.04em!important;margin-bottom:6px;white-space:normal;
+}
+:is(.intro-card,.herb-card)>.simple-meaning .simple-meaning-body{
+ font:400 1rem/1.65 var(--brand-sans)!important;color:#3e4b3e!important;border-left:0!important;padding:0!important;
+}
+@media(max-width:700px){
+ body:is([data-page="opening"],[data-page="herbs"]) .script-pair .devanagari-text{font-size:1.3rem!important}
+ body:is([data-page="opening"],[data-page="herbs"]) .script-pair>.iast-transliteration .iast-text{font-size:1.18rem!important}
+ :is(.intro-card,.herb-card)>.simple-meaning{padding:11px 12px!important}
+}

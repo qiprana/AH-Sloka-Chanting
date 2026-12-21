@@ -439,3 +439,15 @@ header.collection-header{padding:0!important}
  .editorial-page .welcome-art{min-height:138px!important;max-height:155px}
  .editorial-page .inner-intro{padding:18px 20px!important}
 }
+
+/* Keep the chapter meaning directly beside the title instead of a second paragraph. */
+.collection-header .chapter-title-meaning{
+ display:inline;font:600 clamp(1.05rem,1.8vw,1.35rem)/1.45 var(--brand-sans);
+ letter-spacing:0;color:var(--brand-ink);
+}
+.collection-card .card-chapter-meaning{margin-top:5px!important}
+.collection-card .card-chapter-meaning strong{font-weight:600!important}
+@media(max-width:700px){
+ .collection-header .chapter-title-meaning{display:block;font-size:1.03rem;margin-top:3px}
+ .collection-header .chapter-title-meaning span{display:none}
+}

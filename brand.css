@@ -383,3 +383,59 @@ body[data-page="chapter1"] .shloka-index-links a{min-width:max-content!important
  .brand-nav .library-links{padding-inline:14px;gap:10px}
  .collection-header .chapter-description{font-size:.95rem;line-height:1.55;margin-block:7px 9px}
 }
+
+/* Compact page introductions: lighter visual weight and straightforward typography. */
+header.collection-header{padding:0!important}
+.collection-header .hero.compact-hero{
+ min-height:0!important;max-width:1116px;width:100%;margin:0 auto!important;
+ display:block!important;text-align:left!important;padding:18px 24px 20px!important;
+}
+.collection-header .compact-hero h1{
+ font:600 clamp(1.55rem,2.6vw,2.1rem)/1.25 var(--brand-sans)!important;
+ letter-spacing:-.025em!important;text-align:left!important;
+ margin:3px 0 8px!important;text-transform:none!important;
+}
+.collection-header .compact-hero .subtitle{
+ font:500 .86rem/1.45 var(--brand-sans)!important;letter-spacing:.01em;
+ text-align:left!important;margin:0 0 5px!important;
+}
+.collection-header .chapter-description{
+ max-width:900px;margin:0!important;text-align:left!important;
+ font:400 .96rem/1.55 var(--brand-sans)!important;
+}
+.collection-header .chapter-description strong{font-weight:600!important}
+.editorial-page .welcome-hero{
+ min-height:280px!important;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
+}
+.editorial-page .welcome-copy{padding:24px clamp(20px,3vw,40px)!important}
+.editorial-page .welcome-copy .hero-identity{gap:12px;margin:0 0 8px!important}
+.editorial-page .welcome-copy .hero-identity img{width:50px;height:50px}
+.editorial-page .welcome-copy .hero-identity h1{
+ font:600 clamp(2rem,3.2vw,2.75rem)/1.15 var(--brand-sans)!important;
+ letter-spacing:-.04em!important;margin:0!important;
+}
+.editorial-page .hero-tagline{
+ font:500 clamp(1.1rem,1.65vw,1.36rem)/1.4 var(--brand-sans)!important;
+ letter-spacing:-.015em;margin:0 0 9px!important;max-width:none;
+}
+.editorial-page .hero-description{font-size:.97rem!important;line-height:1.55!important;margin:0 0 8px!important;max-width:560px}
+.editorial-page .hero-credit{font-size:.84rem!important;line-height:1.5!important;margin:1px 0 14px!important}
+.editorial-page .welcome-copy .action{padding:10px 15px!important;min-height:40px!important}
+.editorial-page .welcome-art{min-height:0!important;background-position:center}
+.editorial-page .inner-intro{padding:22px 26px!important;margin-bottom:25px!important}
+.editorial-page .inner-intro h1{
+ font:600 clamp(1.65rem,2.9vw,2.25rem)/1.2 var(--brand-sans)!important;
+ letter-spacing:-.025em!important;margin:4px 0 8px!important;
+}
+.editorial-page .inner-intro p{font-size:.96rem!important;line-height:1.5!important}
+@media(max-width:700px){
+ .collection-header .hero.compact-hero{padding:14px 16px 16px!important}
+ .collection-header .compact-hero h1{font-size:1.6rem!important}
+ .collection-header .chapter-description{font-size:.92rem!important}
+ .editorial-page .welcome-hero{grid-template-columns:1fr;min-height:0!important}
+ .editorial-page .welcome-copy{padding:20px!important}
+ .editorial-page .welcome-copy .hero-identity img{width:44px;height:44px}
+ .editorial-page .welcome-copy .hero-identity h1{font-size:2rem!important}
+ .editorial-page .welcome-art{min-height:138px!important;max-height:155px}
+ .editorial-page .inner-intro{padding:18px 20px!important}
+}

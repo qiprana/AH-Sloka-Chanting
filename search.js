@@ -203,7 +203,7 @@ function buildIndex(){
     (opening.items||[]).forEach((item,i)=>{
       const title=item.title || (item.kind==='invocation'?'Dhanvantari Japa':'Foundational Shloka '+i);
       records.push(makeRecord(
-        'Invocations & Foundational Shlokas',
+        'Foundations',
         title,
         'foundational.html#'+(item.id||'opening'),
         item

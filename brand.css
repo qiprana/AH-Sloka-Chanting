@@ -351,3 +351,9 @@ body:is([data-page="opening"],[data-page="herbs"]) .script-pair>.iast-transliter
 /* Five collections: keep card widths readable and the chapter excerpt index roomy. */
 @media(min-width:1001px){.collection-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 body[data-page="chapter1"] .shloka-index-links a{min-width:max-content!important;width:auto!important;padding-inline:11px!important;white-space:nowrap}
+
+/* Keep the teacher's biography without a decorative initials placeholder. */
+.teacher-home,.about-feature{display:block!important;grid-template-columns:none!important}
+.teacher-home{max-width:860px}
+.about-feature{max-width:850px;margin-inline:auto;padding:0!important}
+.about-feature p{max-width:none}

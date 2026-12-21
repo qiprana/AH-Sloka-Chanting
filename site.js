@@ -483,9 +483,8 @@ function buildSiteSearchIndex(){
     loadJson('data/herbs.json?v=ayurnada-meanings-2'),
     loadJson('data/chapter-1.json'),
     loadJson('data/chapter-11.json'),
-    loadJson('data/chapter-12.json'),
-    fetch('guide.html',{cache:'no-store'}).then(r=>r.ok?r.text():'')
-  ]).then(([opening,herbs,ch1,ch11,ch12,guideHtml])=>{
+    loadJson('data/chapter-12.json')
+  ]).then(([opening,herbs,ch1,ch11,ch12])=>{
     const out=[];
 
     (opening.items||[]).forEach((item,i)=>{
@@ -538,17 +537,6 @@ function buildSiteSearchIndex(){
       });
     });
 
-    if(guideHtml){
-      const doc=new DOMParser().parseFromString(guideHtml,'text/html');
-      const guideText=doc.querySelector('main')?.textContent||'';
-      out.push({
-        section:'Reading Guide',
-        title:'How to Read the Romanized Sanskrit',
-        href:'guide.html',
-        text:foldSearch(guideText+' IAST pronunciation Romanized Sanskrit'),
-        raw:guideText
-      });
-    }
 
     return out;
   }).catch(err=>{

@@ -195,9 +195,8 @@ function buildIndex(){
     loadJson('data/herbs.json'),
     loadJson('data/chapter-1.json'),
     loadJson('data/chapter-11.json'),
-    loadJson('data/chapter-12.json'),
-    fetch('guide.html',{cache:'no-store'}).then(r=>r.ok?r.text():'')
-  ]).then(([opening,herbs,ch1,ch11,ch12,guideHtml])=>{
+    loadJson('data/chapter-12.json')
+  ]).then(([opening,herbs,ch1,ch11,ch12])=>{
     const records=[];
 
     (opening.items||[]).forEach((item,i)=>{
@@ -238,20 +237,6 @@ function buildIndex(){
       ));
     });
 
-    if(guideHtml){
-      const doc=new DOMParser().parseFromString(guideHtml,'text/html');
-      const main=doc.querySelector('main');
-      const text=main?main.textContent:'';
-      records.push({
-        section:'Reading Guide',
-        title:'How to Read & Chant',
-        href:'guide.html',
-        fields:[
-          field('Title','How to Read & Chant'),
-          field('Guide',text)
-        ].filter(Boolean)
-      });
-    }
 
     return records;
   }).catch(err=>{

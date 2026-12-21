@@ -357,3 +357,29 @@ body[data-page="chapter1"] .shloka-index-links a{min-width:max-content!important
 .teacher-home{max-width:860px}
 .about-feature{max-width:850px;margin-inline:auto;padding:0!important}
 .about-feature p{max-width:none}
+
+/* Group primary navigation with the wordmark; keep search on the right. */
+.brand-nav .brand-shell{
+ max-width:1250px;grid-template-columns:auto minmax(0,1fr) minmax(165px,230px);
+ align-items:center;column-gap:clamp(20px,3vw,42px);row-gap:8px;padding:10px 24px;
+}
+.brand-nav .primary-links{
+ grid-column:2;grid-row:1;justify-content:flex-start;gap:clamp(10px,1.4vw,22px);
+ flex-wrap:nowrap;overflow:visible;align-self:center;
+}
+.brand-nav .primary-links a{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px!important;padding:8px 10px!important}
+.brand-nav .site-search-row{grid-column:3;grid-row:1;justify-self:end;max-width:230px!important}
+.brand-nav .library-links{max-width:1250px;justify-content:flex-start;padding-inline:24px;gap:clamp(10px,2vw,26px)}
+.collection-header .chapter-description{
+ max-width:760px;margin:8px auto 10px;color:#4c5748;
+ font:400 1rem/1.6 var(--brand-sans);text-align:center;
+}
+.collection-header .chapter-description strong,.collection-card p strong{font-weight:600;color:var(--brand-ink)}
+@media(max-width:760px){
+ .brand-nav .brand-shell{grid-template-columns:auto minmax(0,1fr);column-gap:12px;padding:8px 14px}
+ .brand-nav .site-search-row{grid-column:2;grid-row:1;max-width:230px!important}
+ .brand-nav .primary-links{grid-column:1/-1;grid-row:2;gap:12px;overflow-x:auto;justify-content:flex-start}
+ .brand-nav .primary-links a{padding:5px 10px!important;min-height:40px!important}
+ .brand-nav .library-links{padding-inline:14px;gap:10px}
+ .collection-header .chapter-description{font-size:.95rem;line-height:1.55;margin-block:7px 9px}
+}

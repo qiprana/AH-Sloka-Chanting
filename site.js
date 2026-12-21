@@ -287,7 +287,7 @@ function setHeights(){
   document.documentElement.style.setProperty('--site-nav-h',(nav?nav.offsetHeight:58)+'px');
   const player=$('.chapter-audio-suite');
   document.documentElement.style.setProperty('--chapter-player-h',(player?player.offsetHeight:0)+'px');
-  const index=$('.shloka-index');
+  const index=$('.shloka-index, .herb-dock');
   document.documentElement.style.setProperty('--chapter-index-h',(index?index.offsetHeight:0)+'px');
 }
 
@@ -297,7 +297,7 @@ function scrollToId(id,smooth=true){
   const navH=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--site-nav-h'))||58;
   const playerH=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--chapter-player-h'))||0;
   const indexH=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--chapter-index-h'))||0;
-  const extra=document.body.dataset.page==='chapter11'?(playerH+indexH+18):(['chapter1','chapter12'].includes(document.body.dataset.page)?(indexH+16):12);
+  const extra=document.body.dataset.page==='chapter11'?(playerH+indexH+18):(['chapter1','chapter12'].includes(document.body.dataset.page)?(indexH+16):indexH+12);
   const y=t.getBoundingClientRect().top+window.scrollY-navH-extra;
   window.scrollTo({top:Math.max(0,y),behavior:smooth?'smooth':'auto'});
 }
@@ -691,7 +691,7 @@ async function init(){
   window.addEventListener('resize',()=>{try{setHeights();}catch(e){}},{passive:true});
   if('ResizeObserver' in window){
     const resize=new ResizeObserver(()=>setHeights());
-    ['.site-nav','.chapter-audio-suite','.shloka-index'].forEach(selector=>{const node=$(selector);if(node)resize.observe(node);});
+    ['.site-nav','.chapter-audio-suite','.shloka-index','.herb-dock'].forEach(selector=>{const node=$(selector);if(node)resize.observe(node);});
   }
   document.documentElement.dataset.collectionReady='true';
   document.dispatchEvent(new CustomEvent('collection:ready'));

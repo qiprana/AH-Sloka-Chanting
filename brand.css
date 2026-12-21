@@ -481,3 +481,28 @@ header.collection-header{padding:0!important}
  .collection-header .compact-hero h1{font-size:1.75rem!important}
  .collection-header .chapter-title-meaning{font-size:1.06rem}
 }
+
+/* Shared manuscript banners */
+:root{--verse-serif:Georgia,'Palatino Linotype','Book Antiqua','Times New Roman',serif}
+header.collection-header,.editorial-page .inner-intro{
+ background:linear-gradient(90deg,#103f34 0%,#103f34 42%,#103f34de 61%,#103f3410 94%),url('images/ayurvani-hero.webp') right 54% / 58% auto no-repeat,#103f34!important;
+ border:0!important;border-bottom:2px solid #d4ae65!important;text-align:center}
+.collection-header .hero.compact-hero,.editorial-page .inner-intro{padding:24px 18px 26px!important}
+.collection-header .compact-hero h1,.editorial-page .inner-intro h1,.home-page .welcome-copy .hero-identity h1{
+ font:italic 400 clamp(2.4rem,4vw,3.45rem)/1.15 var(--verse-serif)!important;
+ color:#fff9e9!important;letter-spacing:0!important;margin:0!important;text-shadow:0 1px 3px #0b302948}
+.collection-header .compact-hero .subtitle,.editorial-page .inner-intro p,.collection-header .chapter-title-meaning{
+ font:italic 400 clamp(1.12rem,1.6vw,1.38rem)/1.38 var(--verse-serif)!important;
+ color:#ffe0a3!important;letter-spacing:0!important;max-width:620px;margin:7px auto 0!important;text-wrap:balance}
+.collection-header .chapter-title-meaning{display:block}
+.collection-header .chapter-title-meaning span{display:none}
+.collection-header .compact-hero .subtitle:first-child,.editorial-page .inner-intro .eyebrow-new{font:400 15px/1.45 system-ui,sans-serif!important;color:#fff6df!important;margin:0 auto 6px!important;letter-spacing:.03em!important}
+.home-page .welcome-copy .hero-identity h1{color:#123e33!important;font-size:clamp(2.6rem,4.7vw,4rem)!important;text-shadow:none}
+.home-page .welcome-copy .hero-tagline{font:italic 400 clamp(1.55rem,2.35vw,2rem)/1.32 var(--verse-serif)!important;color:#905b1e!important;letter-spacing:0!important}
+.home-page .welcome-copy .hero-description{font:italic 400 1.25rem/1.5 var(--verse-serif)!important;color:#30463c!important}
+@media(max-width:900px){
+ header.collection-header,.editorial-page .inner-intro{background:linear-gradient(90deg,#103f34ed,#103f34c9),url('images/ayurvani-hero.webp') center 55%/cover!important}
+ .collection-header .compact-hero h1,.editorial-page .inner-intro h1{font-size:clamp(2rem,7vw,2.6rem)!important}
+ .home-page .welcome-copy .hero-identity h1{font-size:clamp(2rem,8vw,2.65rem)!important}
+ .home-page .welcome-copy .hero-identity img{width:48px;height:48px}
+}

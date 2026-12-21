@@ -404,24 +404,6 @@ header.collection-header{padding:0!important}
  font:400 .96rem/1.55 var(--brand-sans)!important;
 }
 .collection-header .chapter-description strong{font-weight:600!important}
-.editorial-page .welcome-hero{
- min-height:280px!important;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
-}
-.editorial-page .welcome-copy{padding:24px clamp(20px,3vw,40px)!important}
-.editorial-page .welcome-copy .hero-identity{gap:12px;margin:0 0 8px!important}
-.editorial-page .welcome-copy .hero-identity img{width:50px;height:50px}
-.editorial-page .welcome-copy .hero-identity h1{
- font:600 clamp(2rem,3.2vw,2.75rem)/1.15 var(--brand-sans)!important;
- letter-spacing:-.04em!important;margin:0!important;
-}
-.editorial-page .hero-tagline{
- font:500 clamp(1.1rem,1.65vw,1.36rem)/1.4 var(--brand-sans)!important;
- letter-spacing:-.015em;margin:0 0 9px!important;max-width:none;
-}
-.editorial-page .hero-description{font-size:.97rem!important;line-height:1.55!important;margin:0 0 8px!important;max-width:560px}
-.editorial-page .hero-credit{font-size:.84rem!important;line-height:1.5!important;margin:1px 0 14px!important}
-.editorial-page .welcome-copy .action{padding:10px 15px!important;min-height:40px!important}
-.editorial-page .welcome-art{min-height:0!important;background-position:center}
 .editorial-page .inner-intro{padding:22px 26px!important;margin-bottom:25px!important}
 .editorial-page .inner-intro h1{
  font:600 clamp(1.65rem,2.9vw,2.25rem)/1.2 var(--brand-sans)!important;
@@ -432,11 +414,6 @@ header.collection-header{padding:0!important}
  .collection-header .hero.compact-hero{padding:14px 16px 16px!important}
  .collection-header .compact-hero h1{font-size:1.6rem!important}
  .collection-header .chapter-description{font-size:.92rem!important}
- .editorial-page .welcome-hero{grid-template-columns:1fr;min-height:0!important}
- .editorial-page .welcome-copy{padding:20px!important}
- .editorial-page .welcome-copy .hero-identity img{width:44px;height:44px}
- .editorial-page .welcome-copy .hero-identity h1{font-size:2rem!important}
- .editorial-page .welcome-art{min-height:138px!important;max-height:155px}
  .editorial-page .inner-intro{padding:18px 20px!important}
 }
 
@@ -470,4 +447,37 @@ header.collection-header{padding:0!important}
  .brand-nav .brand-shell{grid-template-columns:auto minmax(0,1fr);column-gap:12px}
  .brand-nav .primary-links{justify-self:stretch;justify-content:safe center;gap:clamp(14px,5vw,26px)}
  .brand-nav .library-links{justify-content:safe center;gap:12px}
+}
+
+/* Five main destinations and a dedicated chapter navigation. */
+@font-face{font-family:'Ayur Work Sans';src:url('fonts/work-sans-regular.woff2') format('woff2');font-display:swap;font-style:normal;font-weight:400}
+@font-face{font-family:'Ayur Work Sans';src:url('fonts/work-sans-bold.woff2') format('woff2');font-display:swap;font-style:normal;font-weight:700}
+.brand-nav .brand-shell{max-width:1380px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:12px}
+.brand-nav .primary-links{gap:clamp(4px,1vw,16px)}
+.brand-nav .primary-links a{font-size:18px!important;padding:8px 8px!important}
+.brand-nav .library-links{gap:clamp(12px,3vw,36px)}
+.collection-header .hero.compact-hero{padding:22px 24px 24px!important}
+.collection-header .compact-hero h1{
+ font:400 clamp(1.65rem,2.8vw,2.25rem)/1.3 'Ayur Work Sans',var(--brand-sans)!important;
+ letter-spacing:-.02em!important;margin:5px 0 0!important;
+}
+.collection-header .chapter-title-meaning{
+ font:400 clamp(1.08rem,1.7vw,1.32rem)/1.5 'Ayur Work Sans',var(--brand-sans);
+ letter-spacing:0;color:#4b584b;
+}
+.collection-header .compact-hero .subtitle{font:400 .9rem/1.5 'Ayur Work Sans',var(--brand-sans)!important}
+@media(max-width:1100px){
+ .brand-nav .brand-shell{grid-template-columns:auto minmax(0,1fr);column-gap:12px;padding:8px 18px}
+ .brand-nav .site-search-row{grid-column:2;grid-row:1}
+ .brand-nav .primary-links{grid-column:1/-1;grid-row:2;justify-self:stretch;justify-content:safe center;gap:clamp(6px,2vw,20px);overflow-x:auto}
+}
+@media(max-width:700px){
+ .brand-nav .brand-shell{padding:8px 12px}
+ .brand-nav .primary-links{flex-wrap:wrap;gap:2px 7px;overflow:visible}
+ .brand-nav .primary-links a{font-size:16px!important;padding:6px 7px!important;min-height:36px!important}
+ .brand-nav .library-links{gap:10px;justify-content:safe center}
+ .brand-nav .library-links a{font-size:15px!important;padding-inline:7px!important}
+ .collection-header .hero.compact-hero{padding:16px 14px 18px!important}
+ .collection-header .compact-hero h1{font-size:1.75rem!important}
+ .collection-header .chapter-title-meaning{font-size:1.06rem}
 }

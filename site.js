@@ -489,7 +489,7 @@ function buildSiteSearchIndex(){
 
     (opening.items||[]).forEach((item,i)=>{
       out.push({
-        section:'Foundations',
+        section:'Invocations',
         title:item.title || (item.kind==='invocation'?'Dhanvantari Japa':'Foundational Shloka '+i),
         href:'foundational.html#'+(item.id||'opening'),
         text:foldSearch(searchText(item)),

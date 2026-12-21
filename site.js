@@ -116,16 +116,12 @@ function renderOpening(root,data){
 function renderHerbs(root,data){
   root.innerHTML='';
   // The static hero is the sole collection title.
-  const lookup=el('div','lookup');
-  lookup.appendChild(el('h3','','Quick Herb Lookup'));
-  const links=el('div','lookup-links');
-  (data.items||[]).forEach(item=>{
-    const a=el('a','',item.title||item.id);
+  const links=document.querySelector('.herb-tabs');
+  if(links) links.replaceChildren(...data.items.map(item=>{
+    const a=el('a','',item.title.slice(0,1)+item.title.slice(1).toLowerCase());
     a.href='#'+item.id;
-    links.appendChild(a);
-  });
-  lookup.appendChild(links);
-  root.appendChild(lookup);
+    return a;
+  }));
 
   const grid=el('div','herb-grid');
   (data.items||[]).forEach(item=>{
@@ -320,7 +316,7 @@ function initAnchors(){
 }
 
 function initActiveIndex(){
-  const strip=$('.shloka-index-links');
+  const strip=$('.shloka-index-links, .herb-tabs');
   if(!strip)return;
   const links=Array.from(strip.querySelectorAll('a'));
   const rows=links.map(a=>({a,el:document.getElementById(a.getAttribute('href').slice(1))})).filter(x=>x.el);
@@ -332,6 +328,7 @@ function initActiveIndex(){
   function setActive(row){
     if(!row||row===current)return;
     current=row;
+    if(strip.matches('.herb-tabs'))links.forEach(a=>{a.classList.toggle('active',a===row.a);if(a===row.a)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
     links.forEach(a=>a.classList.toggle('is-current',a===row.a));
 
     // Keep the active number visible without moving the page itself.
@@ -364,6 +361,7 @@ function initActiveIndex(){
       const passed=rows.filter(row=>row.el.getBoundingClientRect().top<=probeY);
       active=passed.length?passed[passed.length-1]:rows[0];
     }
+    if(strip.matches('.herb-tabs') && window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)active=rows[rows.length-1];
     setActive(active);
   }
 

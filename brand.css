@@ -260,7 +260,7 @@ html{background:#f8f1e7;scroll-behavior:auto!important}
 body:before,.sacred-bg{display:none!important}
 .brand-nav.site-nav{background:#fffaf2!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 body[data-page="opening"] #main-content,body[data-page="herbs"] #main-content,
-body[data-page="chapter11"] #main-content,body[data-page="chapter12"] #main-content{min-height:70vh}
+body[data-page="chapter1"] #main-content,body[data-page="chapter11"] #main-content,body[data-page="chapter12"] #main-content{min-height:70vh}
 .stable-loading{min-height:65vh;padding:16px 0 0;text-align:left;color:#655f54}
 .stable-loading>span{display:block;font:400 15px/1.4 var(--brand-sans);margin:0 0 13px}
 .loading-structure{display:grid;gap:12px}
@@ -290,14 +290,14 @@ body[data-page="chapter11"] #main-content,body[data-page="chapter12"] #main-cont
 }
 
 /* Chapter 11 + 12: comfortable Devanagari, preserving the original palette. */
-body:is([data-page="chapter11"],[data-page="chapter12"]) .script-pair .devanagari-text{
+body:is([data-page="chapter1"],[data-page="chapter11"],[data-page="chapter12"]) .script-pair .devanagari-text{
  font-family:var(--brand-sanskrit)!important;font-weight:400!important;
  font-size:clamp(1.30rem,1.85vw,1.55rem)!important;line-height:1.65!important;
  white-space:pre-wrap!important;overflow-wrap:normal!important;word-break:normal!important;
 }
 @media(max-width:700px){
- body:is([data-page="chapter11"],[data-page="chapter12"]) .script-pair{grid-template-columns:minmax(0,1fr)!important;row-gap:8px!important}
- body:is([data-page="chapter11"],[data-page="chapter12"]) .script-pair .devanagari-text{font-size:1.3rem!important;line-height:1.65!important;overflow-wrap:break-word!important}
+ body:is([data-page="chapter1"],[data-page="chapter11"],[data-page="chapter12"]) .script-pair{grid-template-columns:minmax(0,1fr)!important;row-gap:8px!important}
+ body:is([data-page="chapter1"],[data-page="chapter11"],[data-page="chapter12"]) .script-pair .devanagari-text{font-size:1.3rem!important;line-height:1.65!important;overflow-wrap:break-word!important}
 }
 
 /* Two reading formats only: IAST and Devanagari. */
@@ -347,3 +347,7 @@ body:is([data-page="opening"],[data-page="herbs"]) .script-pair>.iast-transliter
  body:is([data-page="opening"],[data-page="herbs"]) .script-pair>.iast-transliteration .iast-text{font-size:1.18rem!important}
  :is(.intro-card,.herb-card)>.simple-meaning{padding:11px 12px!important}
 }
+
+/* Five collections: keep card widths readable and the chapter excerpt index roomy. */
+@media(min-width:1001px){.collection-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+body[data-page="chapter1"] .shloka-index-links a{min-width:max-content!important;width:auto!important;padding-inline:11px!important;white-space:nowrap}

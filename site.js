@@ -159,12 +159,13 @@ function renderChapter(root,data){
   }
 
   const verses=data.verses||[];
-  const numbered=verses.filter(v=>Number.isFinite(v.number));
+  const numbered=verses.filter(v=>Number.isFinite(v.number)||v.verseRef);
   const index=el('div','shloka-index');
   index.appendChild(el('h3','','Shloka Index'));
   const links=el('div','shloka-index-links');
   numbered.forEach(v=>{
-    const a=el('a','',String(v.number));
+    const a=el('a','',v.verseRef||String(v.number));
+    if(v.verseRef)a.setAttribute('aria-label',v.label);
     a.href='#'+v.id;
     links.appendChild(a);
   });
@@ -198,7 +199,7 @@ function renderChapter(root,data){
     const aw=audioWrap(v.audio,'','verse-audio');
     if(aw) head.appendChild(aw);
     card.appendChild(head);
-    card.appendChild(scriptPair(v,{verified:true}));
+    card.appendChild(scriptPair(v,{verified:data.chapter!==1}));
     meaning(card,v,{general:true});
     grid.appendChild(card);
   });
@@ -214,8 +215,9 @@ async function loadJson(path){
 async function renderPage(){
   const page=document.body.dataset.page;
   const config={
-    opening:['#opening','data/opening.json?v=ayurnada-meanings-2',renderOpening],
+    opening:['#opening','data/opening.json?v=ayurnada-chapter1-1',renderOpening],
     herbs:['#herbs','data/herbs.json?v=ayurnada-meanings-2',renderHerbs],
+    chapter1:['#ayushkamiya','data/chapter-1.json',renderChapter],
     chapter11:['#doshaadi','data/chapter-11.json',renderChapter],
     chapter12:['#doshabhediyam','data/chapter-12.json',renderChapter]
   }[page];
@@ -224,6 +226,10 @@ async function renderPage(){
   const root=$(selector);
   if(!root)return;
   const data=await loadJson(path);
+  if(page==='opening' && location.hash && (data.movedToChapter1||[]).includes(location.hash.slice(1))){
+    location.replace('chapter-1.html'+location.search+location.hash);
+    return;
+  }
   // Build off screen so there is one commit of the finished collection.
   const scratch=document.createElement('div');
   render(scratch,data);
@@ -295,7 +301,7 @@ function scrollToId(id,smooth=true){
   const navH=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--site-nav-h'))||58;
   const playerH=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--chapter-player-h'))||0;
   const indexH=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--chapter-index-h'))||0;
-  const extra=document.body.dataset.page==='chapter11'?(playerH+indexH+18):(document.body.dataset.page==='chapter12'?(indexH+16):12);
+  const extra=document.body.dataset.page==='chapter11'?(playerH+indexH+18):(['chapter1','chapter12'].includes(document.body.dataset.page)?(indexH+16):12);
   const y=t.getBoundingClientRect().top+window.scrollY-navH-extra;
   window.scrollTo({top:Math.max(0,y),behavior:smooth?'smooth':'auto'});
 }
@@ -473,12 +479,13 @@ function buildSiteSearchIndex(){
   if(siteSearchIndexPromise) return siteSearchIndexPromise;
 
   siteSearchIndexPromise=Promise.all([
-    loadJson('data/opening.json?v=ayurnada-meanings-2'),
+    loadJson('data/opening.json?v=ayurnada-chapter1-1'),
     loadJson('data/herbs.json?v=ayurnada-meanings-2'),
+    loadJson('data/chapter-1.json'),
     loadJson('data/chapter-11.json'),
     loadJson('data/chapter-12.json'),
     fetch('guide.html',{cache:'no-store'}).then(r=>r.ok?r.text():'')
-  ]).then(([opening,herbs,ch11,ch12,guideHtml])=>{
+  ]).then(([opening,herbs,ch1,ch11,ch12,guideHtml])=>{
     const out=[];
 
     (opening.items||[]).forEach((item,i)=>{
@@ -498,6 +505,16 @@ function buildSiteSearchIndex(){
         href:'herbs.html#'+item.id,
         text:foldSearch(searchText(item)),
         raw:searchText(item)
+      });
+    });
+
+    (ch1.verses||[]).forEach(v=>{
+      out.push({
+        section:'Āyuṣkāmīya · Chapter 1',
+        title:v.label,
+        href:'chapter-1.html#'+v.id,
+        text:foldSearch(searchText(v)+' Ayushkamiya Ashtanga Hridayam Sutrasthana Chapter 1'),
+        raw:searchText(v)
       });
     });
 

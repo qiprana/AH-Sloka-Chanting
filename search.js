@@ -193,10 +193,11 @@ function buildIndex(){
   indexPromise=Promise.all([
     loadJson('data/opening.json'),
     loadJson('data/herbs.json'),
+    loadJson('data/chapter-1.json'),
     loadJson('data/chapter-11.json'),
     loadJson('data/chapter-12.json'),
     fetch('guide.html',{cache:'no-store'}).then(r=>r.ok?r.text():'')
-  ]).then(([opening,herbs,ch11,ch12,guideHtml])=>{
+  ]).then(([opening,herbs,ch1,ch11,ch12,guideHtml])=>{
     const records=[];
 
     (opening.items||[]).forEach((item,i)=>{
@@ -211,6 +212,10 @@ function buildIndex(){
 
     (herbs.items||[]).forEach(item=>{
       records.push(makeRecord('Herbs',item.title||item.id,'herbs.html#'+item.id,item));
+    });
+
+    (ch1.verses||[]).forEach(item=>{
+      records.push(makeRecord('Āyuṣkāmīya · Chapter 1',item.label,'chapter-1.html#'+item.id,item));
     });
 
     (ch11.verses||[]).forEach(item=>{

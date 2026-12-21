@@ -451,3 +451,23 @@ header.collection-header{padding:0!important}
  .collection-header .chapter-title-meaning{display:block;font-size:1.03rem;margin-top:3px}
  .collection-header .chapter-title-meaning span{display:none}
 }
+
+/* Balanced navigation: the center group uses the actual middle of the header. */
+.brand-nav .brand-shell{
+ grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+ column-gap:16px;
+}
+.brand-nav .brand-link{justify-self:start}
+.brand-nav .primary-links{
+ justify-self:center;justify-content:center;gap:clamp(12px,2vw,28px);
+}
+.brand-nav .library-links{
+ justify-content:safe center;gap:clamp(12px,2.5vw,36px);
+}
+.collection-header .hero.compact-hero{text-align:center!important}
+.collection-header .compact-hero h1,.collection-header .compact-hero .subtitle{text-align:center!important}
+@media(max-width:760px){
+ .brand-nav .brand-shell{grid-template-columns:auto minmax(0,1fr);column-gap:12px}
+ .brand-nav .primary-links{justify-self:stretch;justify-content:safe center;gap:clamp(14px,5vw,26px)}
+ .brand-nav .library-links{justify-content:safe center;gap:12px}
+}

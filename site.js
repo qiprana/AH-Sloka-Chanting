@@ -284,7 +284,9 @@ function initAudio(){
 
 function setHeights(){
   const nav=$('.site-nav');
-  document.documentElement.style.setProperty('--site-nav-h',(nav?nav.offsetHeight:58)+'px');
+  const menuHeight=nav?nav.offsetHeight:58;
+  document.documentElement.style.setProperty('--main-menu-h',menuHeight+'px');
+  document.documentElement.style.setProperty('--site-nav-h',(menuHeight+($('.chapter-dock')?.offsetHeight||0))+'px');
   const player=$('.chapter-audio-suite');
   document.documentElement.style.setProperty('--chapter-player-h',(player?player.offsetHeight:0)+'px');
   const index=$('.shloka-index, .herb-dock');
@@ -691,7 +693,7 @@ async function init(){
   window.addEventListener('resize',()=>{try{setHeights();}catch(e){}},{passive:true});
   if('ResizeObserver' in window){
     const resize=new ResizeObserver(()=>setHeights());
-    ['.site-nav','.chapter-audio-suite','.shloka-index','.herb-dock'].forEach(selector=>{const node=$(selector);if(node)resize.observe(node);});
+    ['.site-nav','.chapter-audio-suite','.shloka-index','.herb-dock','.chapter-dock'].forEach(selector=>{const node=$(selector);if(node)resize.observe(node);});
   }
   document.documentElement.dataset.collectionReady='true';
   document.dispatchEvent(new CustomEvent('collection:ready'));

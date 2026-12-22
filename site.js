@@ -107,7 +107,13 @@ function renderOpening(root,data){
   general.forEach(item=>{
     const card=el('div','intro-card general-shloka searchable');
     card.id=item.id||'';
-    card.appendChild(scriptPair(item));
+    const pair=scriptPair(item);
+    const lines=[item.iast.toUpperCase(),item.devanagari].map(text=>text.split('\n'));
+    pair.style.setProperty('--lines',Math.max(...lines.map(rows=>rows.length)));
+    pair.querySelectorAll('.iast-text,.devanagari-text').forEach((block,i)=>{
+      block.replaceChildren(...lines[i].map(line=>el('span','verse-line',line)));
+    });
+    card.appendChild(pair);
     meaning(card,item);
     root.appendChild(card);
   });

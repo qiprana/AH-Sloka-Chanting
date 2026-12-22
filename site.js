@@ -145,6 +145,28 @@ function renderHerbs(root,data){
   root.appendChild(grid);
 }
 
+function chapterScripts(v){
+  const pair=el('div','parallel-verse');
+  const columns=[
+    ['IAST',String(v.iast||'').toUpperCase(),v.sourceRoman,'sa-Latn'],
+    ['Devanagari',v.devanagari||'',v.sourceDevanagari,'sa-Deva']
+  ];
+  const lines=columns.map(([,text])=>text.trim().split(/\r?\n/));
+  const last=Math.max(...lines.map(list=>list.length))+2;
+  columns.forEach(([title,,credit,lang],i)=>{
+    function cell(kind,value,row){
+      const node=el('div',kind,value);
+      node.style.gridArea=row+' / '+(i+1);
+      if(kind==='parallel-line')node.lang=lang;
+      pair.appendChild(node);
+    }
+    cell('parallel-label',title,1);
+    lines[i].forEach((line,k)=>cell('parallel-line',line.trim().replace(/ +([।॥|०-९]+)/g,'\u00a0$1'),k+2));
+    if(credit)cell('parallel-credit',credit,last);
+  });
+  return pair;
+}
+
 function renderChapter(root,data){
   root.innerHTML='';
   // Chapter title and subtitle are rendered in the static page header.
@@ -218,7 +240,7 @@ function renderChapter(root,data){
     const aw=audioWrap(v.audio,'','verse-audio');
     if(aw) head.appendChild(aw);
     card.appendChild(head);
-    card.appendChild(scriptPair(v,{verified:data.chapter!==1}));
+    card.appendChild(chapterScripts(v));
     meaning(card,v,{general:true});
     grid.appendChild(card);
   });

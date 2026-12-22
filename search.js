@@ -195,7 +195,7 @@ function buildIndex(){
     loadJson('data/herbs.json'),
     loadJson('data/chapter-1.json'),
     loadJson('data/chapter-11.json'),
-    loadJson('data/chapter-12.json')
+    loadJson('data/chapter-12.json?v=full79')
   ]).then(([opening,herbs,ch1,ch11,ch12])=>{
     const records=[];
 

@@ -66,6 +66,9 @@ function audioWrap(audio,label,kind){
   if(label) wrap.appendChild(el('span','chant-label',label));
   const btn=el('button','mobile-play','▶ Chanting');
   btn.type='button';
+  btn.style.setProperty('min-width','8.6em','important');
+  btn.style.setProperty('flex-shrink','0','important');
+  btn.style.touchAction='manipulation';
   wrap.appendChild(btn);
 
   const progress=el('div','audio-progress');
@@ -260,7 +263,7 @@ async function renderPage(){
     herbs:['#herbs','data/herbs.json?v=ayurnada-meanings-2',renderHerbs],
     chapter1:['#ayushkamiya','data/chapter-1.json',renderChapter],
     chapter11:['#doshaadi','data/chapter-11.json',renderChapter],
-    chapter12:['#doshabhediyam','data/chapter-12.json',renderChapter]
+    chapter12:['#doshabhediyam','data/chapter-12.json?v=full79',renderChapter]
   }[page];
   if(!config)return;
   const [selector,path,render]=config;
@@ -304,19 +307,30 @@ function initAudio(){
     if(!wrap)return;
     const b=$('.mobile-play',wrap),range=$('input[type=range]',wrap),e=$('.audio-elapsed',wrap),r=$('.audio-time',wrap);
     const playing=!a.paused&&!a.ended;
-    if(b){b.textContent=playing?'❚❚ Pause':'▶ Chanting';b.classList.toggle('is-playing',playing);}
+    if(b){const label=playing?'❚❚ Pause':!a.ended&&a.currentTime>0?'▶ Resume':'▶ Chanting';if(b.textContent!==label)b.textContent=label;b.classList.toggle('is-playing',playing);}
     const d=a.duration,c=a.currentTime||0;
     if(e)e.textContent=fmt(c);
     if(r)r.textContent=Number.isFinite(d)?'-'+fmt(Math.max(0,d-c)):'-0:00';
     if(range&&Number.isFinite(d)&&d>0)range.value=String(Math.round(c/d*1000));
   };
-  $$('.mobile-play').forEach(btn=>btn.addEventListener('click',()=>{
-    const a=$('audio',btn.closest('.verse-audio,.attached-audio,.chapter-audio-item'));
-    if(!a)return;
-    audios.forEach(o=>{if(o!==a&&!o.paused)o.pause();});
-    if(a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{});}else a.pause();
-  }));
   audios.forEach(a=>{
+    const control=$('.mobile-play',a.closest('.verse-audio,.attached-audio,.chapter-audio-item'));
+    control.onclick=()=>{
+      if(!a.paused){
+        a.pause();
+        sync(a);
+        return;
+      }
+      for(const other of audios){
+        if(other!==a&&!other.paused){other.pause();sync(other);}
+      }
+      const request=a.play();
+      sync(a);
+      request?.catch(error=>{
+        sync(a);
+        if(error.name!=='AbortError' && a.paused)control.textContent='▶ Retry';
+      });
+    };
     ['loadedmetadata','durationchange','timeupdate','play','pause','ended'].forEach(ev=>a.addEventListener(ev,()=>sync(a)));
     const wrap=a.closest('.verse-audio,.attached-audio,.chapter-audio-item');
     const range=wrap&&$('input[type=range]',wrap);
@@ -528,7 +542,7 @@ function buildSiteSearchIndex(){
     loadJson('data/herbs.json?v=ayurnada-meanings-2'),
     loadJson('data/chapter-1.json'),
     loadJson('data/chapter-11.json'),
-    loadJson('data/chapter-12.json')
+    loadJson('data/chapter-12.json?v=full79')
   ]).then(([opening,herbs,ch1,ch11,ch12])=>{
     const out=[];
 

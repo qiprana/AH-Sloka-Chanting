@@ -1,0 +1,15 @@
+#main-content .shloka-index{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;gap:4px!important;padding:3px 6px!important;background:#fffaf2!important;border:0!important;border-block:1px solid #dfd6c6!important;border-radius:0!important;box-shadow:none!important}
+#main-content .shloka-index h3{display:none}
+#main-content .shloka-index-links{display:flex!important;position:relative;flex:1 1 0!important;min-width:0;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;gap:4px!important;padding:0!important;mask-image:linear-gradient(90deg,transparent,#000 5px,#000 calc(100% - 5px),transparent)}
+#main-content .shloka-index-links::-webkit-scrollbar{display:none}
+#main-content .shloka-index :is(a,button){flex:none!important;display:grid!important;place-items:center;min-width:36px;height:42px;padding:0 8px!important;background:transparent!important;color:#254c3e!important;font:500 18px Georgia,serif!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;box-shadow:none!important;white-space:nowrap;cursor:pointer}
+#main-content .shloka-index a:is(.is-current,:hover){border-bottom-color:#b48437!important;color:#113c2d!important;font-weight:bold!important}
+#main-content .shloka-index button{font-size:28px!important;padding:0!important}
+#main-content .shloka-index button:disabled{opacity:.26;cursor:default}
+#main-content .shloka-index .meaning-toggle{flex:none;display:flex!important;align-items:center;gap:7px;padding:0 8px!important;font:500 16px Georgia,serif;color:#254c3e;cursor:pointer}
+#main-content .meaning-toggle input{appearance:none!important;display:block;width:34px!important;height:20px!important;border:0;border-radius:12px;background:#807b70;cursor:pointer;margin:0}
+#main-content .meaning-toggle input:checked{background:#245342}
+#main-content .meaning-toggle input:before{content:"";display:block;background:white;border-radius:50%;width:14px;height:14px;margin:3px}
+#main-content .meaning-toggle input:checked:before{transform:translateX(14px)}
+#main-content .shloka-index :focus-visible{outline:2px solid #a27024;outline-offset:-2px}
+@media(max-width:600px){#main-content .shloka-index .meaning-toggle{padding:0!important;font-size:14px}}

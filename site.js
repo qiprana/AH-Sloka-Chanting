@@ -171,7 +171,24 @@ function renderChapter(root,data){
     a.href='#'+v.id;
     links.appendChild(a);
   });
-  index.appendChild(links);
+  index.setAttribute('role','navigation');
+  index.setAttribute('aria-label','Shloka index');
+  const arrow=dir=>{
+    const button=el('button','verse-arrow',dir<0?'‹':'›');
+    button.type='button';
+    button.setAttribute('aria-label',dir<0?'Earlier shlokas':'Later shlokas');
+    button.onclick=()=>links.scrollBy({left:dir*Math.max(50,links.clientWidth-64),behavior:'smooth'});
+    return button;
+  };
+  const back=arrow(-1),forward=arrow(1);
+  index.append(back,links,forward);
+  const sync=()=>{
+    back.disabled=links.scrollLeft<=1;
+    forward.disabled=links.scrollLeft+links.clientWidth>=links.scrollWidth-1;
+  };
+  links.addEventListener('scroll',sync,{passive:true});
+  new ResizeObserver(sync).observe(links);
+  document.fonts.ready.then(sync);
   if(verses.some(v=>v.meaning)){
     index.classList.add('with-meaning-toggle');
     const label=el('label','meaning-toggle');
@@ -179,7 +196,7 @@ function renderChapter(root,data){
     checkbox.type='checkbox';
     checkbox.checked=true;
     try{if(!new URLSearchParams(location.search).has('q'))checkbox.checked=localStorage.getItem('ayurnada.showMeanings')!=='false';}catch(e){}
-    label.append(checkbox,el('span','','Show meanings'));
+    checkbox.setAttribute('role','switch');label.append(checkbox,el('span','','Meanings'));
     index.appendChild(label);
     // Set visibility on the detached index/grid parent before first paint.
     root.classList.toggle('meanings-hidden',!checkbox.checked);
